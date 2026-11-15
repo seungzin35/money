@@ -41,7 +41,9 @@ const metadata = {
   title: `${category.title}${currentPage > 1 ? ` — ${pageLabel}` : ''}`,
   description: isEn
     ? 'Practical English guides for foreigners in Korea: Korean apps, payments, banking, phones and daily life.'
-    : `${category.title} 카테고리의 글 모음입니다.`,
+    : categoryInfo?.description
+      ? `${category.title}: ${categoryInfo.description}. ZIN 머니의 ${category.title} 글을 모았습니다.`
+      : `${category.title} 카테고리의 글 모음입니다.`,
   robots: {
     index: blogCategoryRobots?.index && page.data.length > 0,
     follow: blogCategoryRobots?.follow,

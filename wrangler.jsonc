@@ -6,8 +6,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "money",
   "compatibility_date": "2026-09-01",
+  // Tiny Worker in front of the assets: 301 redirects (see worker/index.js).
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     // Serve foo/index.html at /foo and redirect /foo/ -> /foo (matches trailingSlash: never / canonical).
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",

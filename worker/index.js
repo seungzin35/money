@@ -8,6 +8,11 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
+    // Many tools (and Naver) look for /sitemap.xml; serve the generated sitemap there.
+    if (url.pathname === '/sitemap.xml') {
+      url.pathname = '/sitemap-0.xml';
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     const res = await env.ASSETS.fetch(request);
     if (res.status === 307 || res.status === 308) {
       const loc = res.headers.get('Location');
